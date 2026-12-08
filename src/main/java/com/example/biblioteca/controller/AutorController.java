@@ -22,7 +22,7 @@ public class AutorController {
     private final AutorMapper mapper;
 
     @PostMapping
-    @Operation(summary = "Cadastrar autor", description = "Cadastra um novo autor no sistema.")
+    @Operation(summary = "Cadastrar autor", description = "Cad astra um novo autor no sistema.")
     public ResponseEntity<Void> salvarAutor(@RequestBody AutorRequest autor) {
         final var request = mapper.toEntity(autor);
         service.salvarAutor(request);
