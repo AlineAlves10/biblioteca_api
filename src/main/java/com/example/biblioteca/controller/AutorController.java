@@ -12,6 +12,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/v1/autores")
 @RequiredArgsConstructor
@@ -22,9 +24,9 @@ public class AutorController {
     private final AutorMapper mapper;
 
     @PostMapping
-    @Operation(summary = "Cadastrar autor", description = "Cad astra um novo autor no sistema.")
-    public ResponseEntity<Void> salvarAutor(@RequestBody AutorRequest autor) {
-        final var request = mapper.toEntity(autor);
+    @Operation(summary = "Cadastrar autor", description = "Cadastra um novo autor no sistema.")
+    public ResponseEntity<Void> salvar(@RequestBody AutorRequest autor) {
+        var request = mapper.toEntity(autor);
         service.salvarAutor(request);
 
         return ResponseEntity.status(HttpStatus.CREATED).build();
@@ -45,7 +47,7 @@ public class AutorController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "Excluir autor", description = "Remove um autor do sistema pelo seu ID.")
-    public ResponseEntity<Void> deletarAutor(@PathVariable Integer id) {
+    public ResponseEntity<Void> deletar(@PathVariable Integer id) {
         service.deletarAutor(id);
 
         return ResponseEntity.noContent().build();
@@ -53,9 +55,17 @@ public class AutorController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Buscar autor por ID", description = "Retorna os dados de um autor específico a partir do seu ID.")
-    public ResponseEntity<AutorResponse> buscarAutor(@PathVariable Integer id) {
-        var autor = service.verAutor(id);
+    public ResponseEntity<AutorResponse> buscarPorId(@PathVariable Integer id) {
+        var autor = service.buscarPorId(id);
 
         return ResponseEntity.ok(mapper.toResponse(autor));
+    }
+
+    @GetMapping
+    @Operation(summary = "Buscar autor por nome e nacionalidade", description = "Retorna os dados de um autor específico a partir do seu ID.")
+    public ResponseEntity<List<AutorResponse>> buscarPorNomeENacionalidade(@RequestParam(required = false) String nome, @RequestParam (required = false) String nacionalidade) {
+        var autor = service.buscar(nome, nacionalidade);
+
+        return ResponseEntity.ok(mapper.toResponseList(autor));
     }
 }

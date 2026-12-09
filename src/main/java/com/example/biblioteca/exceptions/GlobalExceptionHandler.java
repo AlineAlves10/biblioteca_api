@@ -62,4 +62,12 @@ public class GlobalExceptionHandler {
                 .body(ex.getMessage());
     }
 
+    @ExceptionHandler(RegistroDuplicadoException.class)
+    public ResponseEntity<String> registroDuplicado(RegistroDuplicadoException ex) {
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(ex.getMessage());
+    }
+
 }
