@@ -61,7 +61,7 @@ public class LivrosController {
     public ResponseEntity<PageResponse<LivroResponse>> buscarLivros(Pageable page,
                                                                     @RequestParam(required = false) Boolean disponivel,
                                                                     @RequestParam(required = false) Integer ano,
-                                                                    @RequestParam(required = false) String nomeAutor,
+                                                                    @RequestParam(name = "nomeAutor", required = false) String nomeAutor,
                                                                     @RequestParam(required = false) String titulo) {
 
         Page<Livro> livros;

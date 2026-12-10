@@ -7,14 +7,12 @@ import com.example.biblioteca.entities.Livro;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-import java.util.List;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = {AutorMapper.class})
 public interface LivroMapper {
 
-    @Mapping(source = "autorId", target = "autor.id")
     Livro toEntity(LivroRequest request);
 
-    @Mapping(source = "autor.id", target = "autorId")
+    @Mapping(target = "autorId", source = "autor.id")
     LivroResponse toResponse(Livro livro);
 }

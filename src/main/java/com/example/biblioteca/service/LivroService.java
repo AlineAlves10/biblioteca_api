@@ -50,28 +50,17 @@ public class LivroService {
                                    Integer ano,
                                    String titulo){
 
-        Specification<Livro> spec = null;
+        Specification<Livro> spec = Specification.unrestricted();
 
-        if(nomeAutor!= null){
-            spec = livroSpecification.autorContem(nomeAutor);
+        if (nomeAutor != null && !nomeAutor.isBlank()) {
+            spec = spec.and(livroSpecification.autorContem(nomeAutor.trim()));
         }
-        if(ano!= null){
-            if(spec!= null){
-                spec = spec.and(livroSpecification.anoIgual(ano));
-            }
-            else{
-                spec = livroSpecification.anoIgual(ano);
-            }
+        if (ano != null) {
+            spec = spec.and(livroSpecification.anoIgual(ano));
         }
-        if(titulo!= null){
-            if(spec!= null){
-                spec = spec.and(livroSpecification.searchLivroByTitulo(titulo));
-            }
-            else{
-                spec = livroSpecification.searchLivroByTitulo(titulo);
-            }
+        if (titulo != null && !titulo.isBlank()) {
+            spec = spec.and(livroSpecification.searchLivroByTitulo(titulo.trim()));
         }
-
 
         return repository.findAll(spec, pageable);
     }

@@ -10,10 +10,10 @@ import org.springframework.stereotype.Component;
 public class LivroSpecification {
 
     public Specification<Livro> searchLivroByTitulo(String titulo) {
-        return (root, query, criteria) ->
-                criteria.like(
-                        criteria.lower(root.get("titulo")),
-                        "%" + titulo.toLowerCase() + "%"
+        return (root, query, cb) ->
+                cb.like(
+                        cb.lower(root.get("titulo")),
+                        "%" + titulo.trim().toLowerCase() + "%"
                 );
     }
 
@@ -29,7 +29,7 @@ public class LivroSpecification {
 
             return cb.like(
                     cb.lower(autor.get("nome")),
-                    "%" + nomeAutor.toLowerCase() + "%"
+                    "%" + nomeAutor.trim().toLowerCase() + "%"
             );
         };
     }
