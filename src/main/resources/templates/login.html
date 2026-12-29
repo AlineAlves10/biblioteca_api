@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-icon {
+            width: 70px;
+            height: 70px;
+            background: #eeeaff;
+            color: #764ba2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 20px;
+        }
+
+        .form-control {
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .form-control:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 0 0.2rem rgba(118, 75, 162, 0.15);
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            opacity: 0.9;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        a {
+            color: #764ba2;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="login-icon">
+        <i class="bi bi-person-fill"></i>
+    </div>
+
+    <div class="text-center mb-4">
+        <h3 class="fw-bold">Bem-vindo de volta!</h3>
+        <p class="text-muted">Entre na sua conta para continuar.</p>
+    </div>
+
+    <form th:action="@{/login}" method="post">
+
+        <div th:if="${param.error}" class="alert alert-danger" role="alert">
+            Usuário ou senha inválidos.
+        </div>
+
+        <!-- Username -->
+        <div class="mb-3">
+            <label for="username" class="form-label fw-semibold">Nome de usuário</label>
+            <div class="input-group">
+        <span class="input-group-text bg-white">
+            <i class="bi bi-person text-muted"></i>
+        </span>
+                <input type="text" class="form-control"
+                       id="username"
+                       name="username"
+                       placeholder="Digite seu usuário"
+                       required>
+            </div>
+        </div>
+
+        <!-- Senha -->
+        <div class="mb-3">
+            <label for="senha" class="form-label fw-semibold">
+                Senha
+            </label>
+            <div class="input-group">
+                    <span class="input-group-text bg-white">
+                        <i class="bi bi-lock text-muted"></i>
+                    </span>
+                <input type="password" class="form-control"
+                       id="senha" name="password" placeholder="Digite sua senha" required>
+                <button class="btn btn-outline-secondary" type="button"
+                        onclick="toggleSenha()">
+                    <i class="bi bi-eye" id="iconeSenha"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Botão -->
+        <button type="submit" class="btn btn-login w-100">
+            Entrar <i class="bi bi-arrow-right ms-2"></i>
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+    function toggleSenha() {
+        const senha = document.getElementById("senha");
+        const icone = document.getElementById("iconeSenha");
+
+        if (senha.type === "password") {
+            senha.type = "text";
+            icone.classList.replace("bi-eye", "bi-eye-slash");
+        } else {
+            senha.type = "password";
+            icone.classList.replace("bi-eye-slash", "bi-eye");
+        }
+    }
+</script>
+
+</body>
+</html>
